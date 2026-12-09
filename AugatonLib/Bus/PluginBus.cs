@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
 using LabApi.Features.Console;
 
 namespace AugatonLib.Bus
@@ -21,6 +23,15 @@ namespace AugatonLib.Bus
 
             public Action<BusMessage> Handler { get; }
         }
+
+        private sealed class Cost
+        {
+            public int Calls;
+            public long TotalTicks;
+            public long MaxTicks;
+        }
+
+        private static readonly Dictionary<string, Cost> Costs = new Dictionary<string, Cost>(16, StringComparer.Ordinal);
 
         private static readonly List<Subscription> Subscriptions = new List<Subscription>(16);
 
@@ -92,6 +103,8 @@ namespace AugatonLib.Bus
 
             foreach (Subscription subscription in targets)
             {
+                long start = Stopwatch.GetTimestamp();
+
                 try
                 {
                     subscription.Handler(message);
@@ -101,12 +114,80 @@ namespace AugatonLib.Bus
                 {
                     Logger.Error($"PluginBus: {subscription.Owner} sur \"{topic}\" : {e}");
                 }
+
+                Record(subscription.Owner, Stopwatch.GetTimestamp() - start);
             }
 
             return delivered;
         }
 
-        public static void Clear() => Subscriptions.Clear();
+        private static void Record(string owner, long ticks)
+        {
+            if (!Costs.TryGetValue(owner, out Cost cost))
+            {
+                cost = new Cost();
+                Costs[owner] = cost;
+            }
+
+            cost.Calls++;
+            cost.TotalTicks += ticks;
+
+            if (ticks > cost.MaxTicks)
+                cost.MaxTicks = ticks;
+        }
+
+        public static void Clear()
+        {
+            Subscriptions.Clear();
+            Costs.Clear();
+        }
+
+        private static double Millis(long ticks) => ticks * 1000.0 / Stopwatch.Frequency;
+
+        // Synergies actives : un sujet par ligne, avec ses abonnes.
+        public static string DescribeTopics()
+        {
+            if (Subscriptions.Count == 0)
+                return "  aucun abonne";
+
+            SortedDictionary<string, SortedSet<string>> byTopic =
+                new SortedDictionary<string, SortedSet<string>>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (Subscription subscription in Subscriptions)
+            {
+                if (!byTopic.TryGetValue(subscription.Topic, out SortedSet<string> owners))
+                {
+                    owners = new SortedSet<string>(StringComparer.Ordinal);
+                    byTopic[subscription.Topic] = owners;
+                }
+
+                owners.Add(subscription.Owner);
+            }
+
+            StringBuilder builder = new StringBuilder(256);
+
+            foreach (KeyValuePair<string, SortedSet<string>> pair in byTopic)
+                builder.AppendLine($"  {pair.Key} <- {string.Join(", ", pair.Value)}");
+
+            return builder.ToString().TrimEnd();
+        }
+
+        // Cout des handlers du bus par plugin : seul point commun mesurable sans toucher a chaque plugin.
+        public static string DescribeCosts()
+        {
+            if (Costs.Count == 0)
+                return "  aucun message livre";
+
+            StringBuilder builder = new StringBuilder(256);
+
+            foreach (KeyValuePair<string, Cost> pair in Costs)
+            {
+                Cost cost = pair.Value;
+                builder.AppendLine($"  {pair.Key} : {cost.Calls} appel(s), moyenne {Millis(cost.TotalTicks) / cost.Calls:0.00} ms, max {Millis(cost.MaxTicks):0.00} ms");
+            }
+
+            return builder.ToString().TrimEnd();
+        }
 
         public static string Describe()
         {

@@ -20,6 +20,13 @@ namespace AugatonLib.Runtime
             AppendIntegrations(builder);
             AppendArbiters(builder);
 
+            builder.AppendLine();
+            builder.AppendLine("Synergies (sujet <- abonnes) :");
+            builder.AppendLine(PluginBus.DescribeTopics());
+            builder.AppendLine();
+            builder.AppendLine("Cout des handlers du bus :");
+            builder.AppendLine(PluginBus.DescribeCosts());
+
             return builder.ToString();
         }
 

@@ -286,11 +286,7 @@ namespace SCP500s
                 Config.MaxInventorySlots = 8;
             }
 
-            if (!(Config.PillCooldownSeconds >= 0f))
-            {
-                Logger.Warn($"PillCooldownSeconds ({Config.PillCooldownSeconds}) negatif, remis a 0.");
-                Config.PillCooldownSeconds = 0f;
-            }
+            Config.PillCooldownSeconds = AtLeast("pill_cooldown_seconds", Config.PillCooldownSeconds, 0.5f);
 
             if (!(Config.SpawnDelaySeconds >= 0f))
             {
