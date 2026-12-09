@@ -39,7 +39,7 @@ namespace RandomGamemode.Gamemodes
 
             string userId = ev.Player.UserId;
 
-            Delay(3f, () =>
+            Delay(Config.InfectionRespawnSeconds, () =>
             {
                 Player target = Player.Get(userId);
 

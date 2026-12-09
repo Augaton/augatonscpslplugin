@@ -264,7 +264,7 @@ namespace RandomGamemode.API
         }
 
         // Un membre du staff en Tutorial ou un dummy ne doit pas retenir un round a lui seul.
-        private static bool IsContender(Player player)
+        protected static bool IsContender(Player player)
         {
             return player is not null && player.IsAlive && !player.IsTutorial && !player.IsDummy;
         }

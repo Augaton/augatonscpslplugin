@@ -43,6 +43,63 @@ namespace RandomGamemode
         [Description("Hint de passage de palier au Gun Game. %TIER% est remplace par le numero du palier.")]
         public string GunGameTier { get; set; } = "<color=yellow>Palier %TIER%</color>";
 
+        [Description("Chacun pour soi : vainqueur. %PLAYER% est son pseudo.")]
+        public string FreeForAllWinner { get; set; } = "<size=35><color=yellow>%PLAYER% remporte le Chacun pour soi.</color></size>";
+
+        [Description("Chacun pour soi : hint d'elimination. %KILLS% et %TARGET% sont le score et l'objectif.")]
+        public string FreeForAllScore { get; set; } = "<color=yellow>%KILLS% / %TARGET% eliminations</color>";
+
+        [Description("Anges pleureurs : victoire des anges quand il ne reste aucun humain.")]
+        public string WeepingAngelWon { get; set; } = "<size=30><color=red>Plus aucun humain. Les anges ont gagne.</color></size>";
+
+        [Description("Cache-cache inverse : annonce du cache. %PLAYER% est son pseudo.")]
+        public string ReverseHideAndSeekHider { get; set; } = "<size=30><color=yellow>%PLAYER% se cache. Les autres arrivent bientot.</color></size>";
+
+        [Description("Cache-cache inverse : lacher des chasseurs.")]
+        public string ReverseHideAndSeekReleased { get; set; } = "<size=30><color=red>Les chasseurs sont laches.</color></size>";
+
+        [Description("Cache-cache inverse : le cache a tenu jusqu'au bout.")]
+        public string ReverseHideAndSeekSurvived { get; set; } = "<size=30><color=green>Le cache a survecu.</color></size>";
+
+        [Description("Cache-cache inverse : le cache est tombe.")]
+        public string ReverseHideAndSeekCaught { get; set; } = "<size=30><color=red>Les chasseurs ont eu le cache.</color></size>";
+
+        [Description("Capture du drapeau : le drapeau rouge est pris par le camp bleu.")]
+        public string CaptureTheFlagRedFlagTaken { get; set; } = "<size=26><color=#3399ff>Le drapeau rouge est pris.</color></size>";
+
+        [Description("Capture du drapeau : le drapeau bleu est pris par le camp rouge.")]
+        public string CaptureTheFlagBlueFlagTaken { get; set; } = "<size=26><color=green>Le drapeau bleu est pris.</color></size>";
+
+        [Description("Capture du drapeau : score. %BLUE% et %RED% sont les captures de chaque camp.")]
+        public string CaptureTheFlagScore { get; set; } = "<size=26>Bleu %BLUE% - %RED% Rouge</size>";
+
+        [Description("Capture du drapeau : victoire du camp bleu.")]
+        public string CaptureTheFlagBlueWon { get; set; } = "<size=30><color=#3399ff>Le camp bleu gagne.</color></size>";
+
+        [Description("Capture du drapeau : victoire du camp rouge.")]
+        public string CaptureTheFlagRedWon { get; set; } = "<size=30><color=green>Le camp rouge gagne.</color></size>";
+
+        [Description("Roulette russe : le revolver est tendu. %PLAYER% est le joueur designe.")]
+        public string RussianRouletteSpin { get; set; } = "<size=30><color=yellow>%PLAYER% prend le revolver...</color></size>";
+
+        [Description("Roulette russe : la balle part. %PLAYER% est le joueur touche.")]
+        public string RussianRouletteBang { get; set; } = "<size=30><color=red>BANG. %PLAYER% est mort.</color></size>";
+
+        [Description("Roulette russe : chambre vide. %PLAYER% est le joueur epargne.")]
+        public string RussianRouletteClick { get; set; } = "<size=30><color=green>Clic. %PLAYER% survit.</color></size>";
+
+        [Description("Zones condamnees : fin du mode, quand toutes les zones sont fermees et que la surface tient encore.")]
+        public string ClosingZoneSurvivors { get; set; } = "<size=30><color=green>Les survivants de la surface ont tenu.</color></size>";
+
+        [Description("Course aux generateurs : progression. %ENGAGED% sur %TOTAL%, %SECONDS% secondes restantes.")]
+        public string GeneratorRaceProgress { get; set; } = "<size=26>Generateurs %ENGAGED%/%TOTAL% - %SECONDS% s</size>";
+
+        [Description("Zones condamnees : avertissement. %ZONE% est la zone, %SECONDS% le delai.")]
+        public string ClosingZoneWarning { get; set; } = "<size=26><color=orange>%ZONE% sera condamnee dans %SECONDS% s.</color></size>";
+
+        [Description("Cache-cache : fin de la traque. %COUNT% est le nombre de survivants.")]
+        public string HideAndSeekSurvivorCount { get; set; } = "<size=26>Survivants : %COUNT%</size>";
+
         [Description("Broadcast du vote. %OPTIONS% est remplace par la liste numerotee des modes.")]
         public string VoteBroadcast { get; set; } = "<size=28><color=yellow>Mode special au prochain round ! Console (~) : .votemode numero</color>\n%OPTIONS%</size>";
 

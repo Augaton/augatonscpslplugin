@@ -62,6 +62,7 @@ namespace RandomGamemode.Gamemodes
 
             yield return Timing.WaitForSeconds(Config.TraitorRoundSeconds);
 
+            Plugin.Instance.Registry.DeclareWinner(Player.Get(traitorUserId));
             EndRound(Text.TraitorEscapedJustice.Replace("%PLAYER%", TraitorName()));
         }
 

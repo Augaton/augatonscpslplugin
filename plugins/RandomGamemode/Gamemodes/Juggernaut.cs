@@ -38,7 +38,10 @@ namespace RandomGamemode.Gamemodes
             }
 
             if (candidates.Count < 2)
+            {
+                Abort();
                 yield break;
+            }
 
             Player chosen = candidates[UnityEngine.Random.Range(0, candidates.Count)];
             juggernautUserId = chosen.UserId;
@@ -87,7 +90,7 @@ namespace RandomGamemode.Gamemodes
 
         public override void Stop()
         {
-            Player target = Player.Get(juggernautUserId);
+            Player target = string.IsNullOrEmpty(juggernautUserId) ? null : Player.Get(juggernautUserId);
 
             if (target is not null && !target.IsDestroyed)
                 target.DisableEffect<DamageReduction>();

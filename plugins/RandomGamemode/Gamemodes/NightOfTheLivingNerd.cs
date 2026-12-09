@@ -35,7 +35,7 @@ namespace RandomGamemode.Gamemodes
                     player.AddItem(ItemType.KeycardFacilityManager);
                     player.SetAmmo(ItemType.Ammo762x39, 1000);
                     MoveToSpawn(player, RoleTypeId.Scp939);
-                    player.EnableEffect<MovementBoost>(20, 0f);
+                    player.EnableEffect<MovementBoost>(Config.NerdSpeedBoost, 0f);
                     boosted.Add(player.UserId);
                 }
                 else

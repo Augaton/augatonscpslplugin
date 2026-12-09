@@ -46,7 +46,7 @@ namespace RandomGamemode.Gamemodes
 
                 player.ClearInventory();
 
-                for (int i = 0; i < 7; i++)
+                for (int i = 0; i < Config.DodgeballBalls; i++)
                     player.AddItem(ItemType.SCP018);
 
                 MoveToSpawn(player, RoleTypeId.NtfCaptain);
@@ -68,7 +68,7 @@ namespace RandomGamemode.Gamemodes
             GameObject gameObject = ball.GameObject;
 
             NetworkServer.UnSpawn(gameObject);
-            gameObject.transform.localScale *= 3f;
+            gameObject.transform.localScale *= Config.DodgeballBallScale;
             NetworkServer.Spawn(gameObject);
 
             FuseField?.SetValue(ball.Base, BallFuse);

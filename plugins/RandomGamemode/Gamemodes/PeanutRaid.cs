@@ -48,7 +48,7 @@ namespace RandomGamemode.Gamemodes
                 if (player is null || player.IsDestroyed || !player.IsAlive)
                     continue;
 
-                ScaleArbiter.Request(player, Interop.Owner, Vector3.one * 0.4f);
+                ScaleArbiter.Request(player, Interop.Owner, Vector3.one * Config.PeanutRaidScale);
             }
 
             yield return Timing.WaitForSeconds(2f);

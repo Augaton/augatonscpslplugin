@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using LabApi.Events.Arguments.PlayerEvents;
 using LabApi.Features.Wrappers;
 using MEC;
 using RandomGamemode.API;
@@ -38,5 +39,25 @@ namespace RandomGamemode.Gamemodes
         }
 
         public override void Stop() => RestoreLights();
+
+        // Les vagues de renfort restent actives : sans cela, un renfort arriverait sans lumiere.
+        public override void OnPlayerSpawned(PlayerChangedRoleEventArgs ev)
+        {
+            if (ev?.Player is null || !ev.Player.IsAlive || ev.Player.IsSCP)
+                return;
+
+            string userId = ev.Player.UserId;
+
+            Delay(0.6f, () =>
+            {
+                Player target = Player.Get(userId);
+
+                if (target is null || target.IsDestroyed || !target.IsAlive || target.IsSCP)
+                    return;
+
+                target.AddItem(ItemType.Flashlight);
+                target.AddItem(ItemType.Lantern);
+            });
+        }
     }
 }

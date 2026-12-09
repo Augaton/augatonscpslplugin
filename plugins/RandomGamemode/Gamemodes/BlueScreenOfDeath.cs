@@ -12,9 +12,7 @@ namespace RandomGamemode.Gamemodes
 {
     public sealed class BlueScreenOfDeath : GamemodeBase
     {
-        private const int Scp079Level = 3;
-
-        public override string Key => "bluescreen";
+                public override string Key => "bluescreen";
 
         public override string DisplayName => "Ecran bleu de la mort";
 
@@ -32,7 +30,7 @@ namespace RandomGamemode.Gamemodes
                 if (player.IsSCP)
                 {
                     player.SetRole(RoleTypeId.Scp079);
-                    SetLevel(player, Scp079Level);
+                    SetLevel(player, Config.BlueScreenLevel);
                 }
                 else
                 {

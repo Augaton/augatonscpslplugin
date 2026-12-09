@@ -9,6 +9,8 @@ namespace RandomGamemode.Gamemodes
 {
     public sealed class GeneratorRace : GamemodeBase
     {
+        private const int ProgressEverySeconds = 20;
+
         public override string Key => "generatorrace";
 
         public override string DisplayName => "Course aux generateurs";
@@ -28,10 +30,17 @@ namespace RandomGamemode.Gamemodes
             Announce(Settings.Description);
 
             float end = Time.time + Config.GeneratorRaceSeconds;
+            int ticks = 0;
 
             while (Time.time < end)
             {
                 yield return Timing.WaitForSeconds(1f);
+
+                if (++ticks % ProgressEverySeconds == 0)
+                    Announce(Text.GeneratorRaceProgress
+                        .Replace("%ENGAGED%", CountEngaged().ToString())
+                        .Replace("%TOTAL%", Generator.List.Count.ToString())
+                        .Replace("%SECONDS%", Mathf.CeilToInt(end - Time.time).ToString()), 4, true);
 
                 if (AllEngaged())
                 {
@@ -41,6 +50,19 @@ namespace RandomGamemode.Gamemodes
             }
 
             EndRound(Text.GeneratorRaceLost);
+        }
+
+        private static int CountEngaged()
+        {
+            int engaged = 0;
+
+            foreach (Generator generator in Generator.List)
+            {
+                if (generator.Engaged)
+                    engaged++;
+            }
+
+            return engaged;
         }
 
         private static bool AllEngaged()

@@ -167,6 +167,72 @@ namespace RandomGamemode
             ItemType.Jailbird,
         };
 
+        [Description("Chacun pour soi : eliminations pour gagner.")]
+        public int FreeForAllKillTarget { get; set; } = 15;
+
+        [Description("Chacun pour soi : secondes avant de reapparaitre apres une mort.")]
+        public float FreeForAllRespawnSeconds { get; set; } = 4f;
+
+        [Description("Chacun pour soi : armes tirees au hasard a chaque apparition.")]
+        public List<ItemType> FreeForAllWeapons { get; set; } = new List<ItemType>
+        {
+            ItemType.GunCOM18,
+            ItemType.GunFSP9,
+            ItemType.GunCrossvec,
+            ItemType.GunRevolver,
+            ItemType.GunShotgun,
+            ItemType.GunAK,
+            ItemType.GunE11SR,
+        };
+
+        [Description("Duel de snipers : arme qui tue en un tir. Un autre type de tir n'est pas modifie.")]
+        public ItemType SniperDuelWeapon { get; set; } = ItemType.GunE11SR;
+
+        [Description("Balle au prisonnier : nombre de SCP-018 donnes a chaque joueur.")]
+        public int DodgeballBalls { get; set; } = 7;
+
+        [Description("Balle au prisonnier : multiplicateur de taille des balles.")]
+        public float DodgeballBallScale { get; set; } = 3f;
+
+        [Description("Invasion de cacahuetes : echelle des Classe-D miniatures.")]
+        public float PeanutRaidScale { get; set; } = 0.4f;
+
+        [Description("Gun Game : munitions de chaque type donnees a chaque palier.")]
+        public ushort GunGameAmmo { get; set; } = 300;
+
+        [Description("Patate chaude : munitions 9mm de chaque joueur.")]
+        public ushort HotPotatoAmmo { get; set; } = 200;
+
+        [Description("Nuit du scientifique fou : intensite du boost de vitesse des scientifiques (1-255).")]
+        public byte NerdSpeedBoost { get; set; } = 20;
+
+        [Description("Ecran bleu de la mort : niveau de depart du SCP-079 (2-5).")]
+        public int BlueScreenLevel { get; set; } = 3;
+
+        [Description("Infection : secondes avant qu un mort ne revienne en zombie.")]
+        public float InfectionRespawnSeconds { get; set; } = 3f;
+
+        [Description("TNT Run : cotes de la grille de dalles (4 a 20).")]
+        public int TntRunGridSize { get; set; } = 12;
+
+        [Description("TNT Run : secondes avant qu une dalle foulee ne disparaisse.")]
+        public float TntRunTileSeconds { get; set; } = 0.8f;
+
+        [Description("Roulette russe : secondes entre deux tirs.")]
+        public float RussianRouletteSeconds { get; set; } = 15f;
+
+        [Description("Capture du drapeau : captures pour gagner.")]
+        public int CaptureTheFlagTarget { get; set; } = 3;
+
+        [Description("Capture du drapeau : secondes avant de reapparaitre apres une mort.")]
+        public float CaptureTheFlagRespawnSeconds { get; set; } = 5f;
+
+        [Description("Anges pleureurs : un ange (SCP-173) pour ce nombre de joueurs.")]
+        public int WeepingAngelPlayersPerAngel { get; set; } = 6;
+
+        [Description("Anges pleureurs : secondes de panne de lumiere au debut.")]
+        public float WeepingAngelDarkSeconds { get; set; } = 120f;
+
         [Description("Nombre d objets personnalises donnes par le mode Arsenal experimental.")]
         public int CustomItemRushCount { get; set; } = 5;
 
@@ -385,6 +451,62 @@ namespace RandomGamemode
                 Weight = 8,
                 MinPlayers = 6,
                 Description = "Activez tous les generateurs avant la fin du temps. Chaque humain recoit une carte.",
+                PauseRespawnWaves = true,
+            },
+            ["freeforall"] = new GamemodeSettings
+            {
+                Weight = 8,
+                MinPlayers = 4,
+                Description = "Tout le monde contre tout le monde. Le premier au nombre d'eliminations gagne, vous reapparaissez apres chaque mort.",
+                PauseRespawnWaves = true,
+                ForceFriendlyFire = true,
+                RoundTimeLimit = 600f,
+            },
+            ["weepingangel"] = new GamemodeSettings
+            {
+                Weight = 8,
+                MinPlayers = 4,
+                Description = "Dans le noir, ne perdez jamais les anges des yeux. Chaque mort devient un ange. Tenez jusqu'a la fin du temps.",
+                PauseRespawnWaves = true,
+                ForceFriendlyFire = false,
+                RoundTimeLimit = 420f,
+            },
+            ["sniperduel"] = new GamemodeSettings
+            {
+                Weight = 8,
+                MinPlayers = 4,
+                Description = "Un fusil, un tir, une mort. Le dernier debout gagne.",
+                PauseRespawnWaves = true,
+                ForceFriendlyFire = true,
+            },
+            ["capturetheflag"] = new GamemodeSettings
+            {
+                Weight = 8,
+                MinPlayers = 6,
+                Description = "Volez le drapeau adverse et rapportez-le a votre base, le votre etant chez vous.",
+                PauseRespawnWaves = true,
+                RoundTimeLimit = 600f,
+            },
+            ["reversehideandseek"] = new GamemodeSettings
+            {
+                Weight = 8,
+                MinPlayers = 5,
+                Description = "Un seul joueur se cache. Tous les autres le traquent des qu'ils sont laches.",
+                PauseRespawnWaves = true,
+            },
+            ["tntrun"] = new GamemodeSettings
+            {
+                Weight = 8,
+                MinPlayers = 3,
+                Description = "Le sol disparait sous vos pas. Ne vous arretez pas, ne tombez pas : le dernier debout gagne.",
+                PauseRespawnWaves = true,
+                RoundTimeLimit = 300f,
+            },
+            ["russianroulette"] = new GamemodeSettings
+            {
+                Weight = 6,
+                MinPlayers = 3,
+                Description = "Un revolver, six chambres, une balle. Toutes les quelques secondes, quelqu'un tire. Le dernier debout gagne.",
                 PauseRespawnWaves = true,
             },
             ["gungame"] = new GamemodeSettings

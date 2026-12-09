@@ -127,6 +127,12 @@ namespace RandomGamemode.Gamemodes
             });
         }
 
+        public override void OnPlayerLeft(string userId)
+        {
+            if (!string.IsNullOrEmpty(userId))
+                guards.Remove(userId);
+        }
+
         private static Room PickHill()
         {
             List<Room> rooms = new List<Room>(16);

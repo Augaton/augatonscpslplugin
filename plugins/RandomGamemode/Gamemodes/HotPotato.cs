@@ -43,7 +43,7 @@ namespace RandomGamemode.Gamemodes
                 player.SetRole(RoleTypeId.ClassD);
                 player.ClearInventory();
                 player.AddItem(ItemType.GunCOM15);
-                player.SetAmmo(ItemType.Ammo9x19, 200);
+                player.SetAmmo(ItemType.Ammo9x19, Config.HotPotatoAmmo);
 
                 if (++changed % RoleChangesPerFrame == 0)
                     yield return Timing.WaitForOneFrame;
@@ -83,13 +83,22 @@ namespace RandomGamemode.Gamemodes
 
         public override void Stop() => carrierUserId = null;
 
+        public override void OnPlayerLeft(string userId)
+        {
+            if (userId == carrierUserId)
+                carrierUserId = null;
+        }
+
         // Seule la bombe tue : une balle ne sert qu'a la passer.
         public override void OnPlayerHurting(PlayerHurtingEventArgs ev)
         {
-            if (ev?.Player is null || ev.Attacker is null || !KeepRoundOpen)
+            if (ev?.Player is null || !KeepRoundOpen)
                 return;
 
             ev.IsAllowed = false;
+
+            if (ev.Attacker is null)
+                return;
 
             if (ev.Attacker.UserId != carrierUserId || ev.Player == ev.Attacker || Time.time < passAllowedAt)
                 return;
@@ -102,7 +111,7 @@ namespace RandomGamemode.Gamemodes
         {
             List<Player> alive = ReadyPlayers();
 
-            alive.RemoveAll(player => !player.IsAlive);
+            alive.RemoveAll(player => !IsContender(player));
             return alive;
         }
 

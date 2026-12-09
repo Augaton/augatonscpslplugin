@@ -92,6 +92,13 @@ namespace RandomGamemode.API
             all.Add(new KingOfTheHill());
             all.Add(new Traitor());
             all.Add(new HotPotato());
+            all.Add(new FreeForAll());
+            all.Add(new WeepingAngel());
+            all.Add(new SniperDuel());
+            all.Add(new CaptureTheFlag());
+            all.Add(new ReverseHideAndSeek());
+            all.Add(new TntRun());
+            all.Add(new RussianRoulette());
 
             Logger.Info($"[RandomGamemode] {all.Count} modes enregistres.");
         }

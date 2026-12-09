@@ -209,6 +209,26 @@ namespace RandomGamemode
             Config.TraitorRoundSeconds = AtLeast("traitor_round_seconds", Config.TraitorRoundSeconds, 30f);
             Config.HotPotatoFuseSeconds = AtLeast("hot_potato_fuse_seconds", Config.HotPotatoFuseSeconds, 5f);
             Config.HotPotatoPauseSeconds = AtLeast("hot_potato_pause_seconds", Config.HotPotatoPauseSeconds, 1f);
+            Config.FreeForAllKillTarget = (int)AtLeast("free_for_all_kill_target", Config.FreeForAllKillTarget, 3f);
+            Config.FreeForAllRespawnSeconds = AtLeast("free_for_all_respawn_seconds", Config.FreeForAllRespawnSeconds, 1f);
+            Config.DodgeballBalls = (int)AtLeast("dodgeball_balls", Config.DodgeballBalls, 1f);
+            Config.DodgeballBallScale = AtLeast("dodgeball_ball_scale", Config.DodgeballBallScale, 0.5f);
+            Config.PeanutRaidScale = AtLeast("peanut_raid_scale", Config.PeanutRaidScale, 0.1f);
+            Config.InfectionRespawnSeconds = AtLeast("infection_respawn_seconds", Config.InfectionRespawnSeconds, 1f);
+            Config.BlueScreenLevel = Math.Max(2, Math.Min(5, Config.BlueScreenLevel));
+            Config.TntRunGridSize = (int)AtLeast("tnt_run_grid_size", Config.TntRunGridSize, 4f);
+            Config.TntRunTileSeconds = AtLeast("tnt_run_tile_seconds", Config.TntRunTileSeconds, 0.2f);
+            Config.RussianRouletteSeconds = AtLeast("russian_roulette_seconds", Config.RussianRouletteSeconds, 8f);
+            Config.CaptureTheFlagTarget = (int)AtLeast("capture_the_flag_target", Config.CaptureTheFlagTarget, 1f);
+            Config.CaptureTheFlagRespawnSeconds = AtLeast("capture_the_flag_respawn_seconds", Config.CaptureTheFlagRespawnSeconds, 1f);
+            Config.WeepingAngelPlayersPerAngel = (int)AtLeast("weeping_angel_players_per_angel", Config.WeepingAngelPlayersPerAngel, 2f);
+            Config.WeepingAngelDarkSeconds = AtLeast("weeping_angel_dark_seconds", Config.WeepingAngelDarkSeconds, 5f);
+
+            if (Config.FreeForAllWeapons is null)
+                Config.FreeForAllWeapons = new List<ItemType>();
+
+            if (Config.FreeForAllWeapons.Count == 0)
+                Logger.Warn("FreeForAllWeapons est vide, le mode Chacun pour soi ne pourra pas demarrer.");
 
             if (!(Config.JuggernautHealth >= 1f))
             {

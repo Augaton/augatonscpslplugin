@@ -69,7 +69,10 @@ namespace RandomGamemode.Gamemodes
             Player hunter = Player.Get(seekerUserId);
 
             if (hunter is null || hunter.IsDestroyed)
+            {
+                Abort();
                 yield break;
+            }
 
             hunter.SetRole(Config.HideAndSeekSeekerRole);
 
@@ -81,6 +84,7 @@ namespace RandomGamemode.Gamemodes
             yield return Timing.WaitForSeconds(Config.HideAndSeekHuntSeconds);
 
             Announce(Text.HideAndSeekSurvived);
+            Announce(Text.HideAndSeekSurvivorCount.Replace("%COUNT%", CountAlive().ToString()), 10);
             Plugin.Instance.Registry.ForceRoundEnd();
         }
 

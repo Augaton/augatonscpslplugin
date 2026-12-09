@@ -18,6 +18,8 @@ namespace RandomGamemode.Gamemodes
             FacilityZone.Entrance,
         };
 
+        private const float WarningSeconds = 10f;
+
         private readonly HashSet<FacilityZone> condemned = new HashSet<FacilityZone>();
 
         public override string Key => "closingzones";
@@ -33,19 +35,34 @@ namespace RandomGamemode.Gamemodes
             Announce(Settings.Description);
 
             int next = 0;
+            bool warned = false;
             float condemnAt = Time.time + Config.ClosingZoneSeconds;
 
             while (true)
             {
                 yield return Timing.WaitForSeconds(1f);
 
+                if (next < Order.Length && !warned && Time.time >= condemnAt - WarningSeconds)
+                {
+                    warned = true;
+                    Announce(Text.ClosingZoneWarning.Replace("%ZONE%", ZoneName(Order[next])).Replace("%SECONDS%", ((int)WarningSeconds).ToString()), 5, true);
+                }
+
                 if (next < Order.Length && Time.time >= condemnAt)
                 {
                     Condemn(Order[next++]);
+                    warned = false;
                     condemnAt += Config.ClosingZoneSeconds;
                 }
 
                 HurtOccupants();
+
+                // La surface n'est jamais condamnee : sans fin, deux camps qui y survivent joueraient indefiniment.
+                if (next == Order.Length && Time.time >= condemnAt)
+                {
+                    EndRound(Text.ClosingZoneSurvivors);
+                    yield break;
+                }
             }
         }
 

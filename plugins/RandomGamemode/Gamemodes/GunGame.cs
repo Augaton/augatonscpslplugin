@@ -58,6 +58,12 @@ namespace RandomGamemode.Gamemodes
 
         public override void Stop() => tiers.Clear();
 
+        public override void OnPlayerLeft(string userId)
+        {
+            if (!string.IsNullOrEmpty(userId))
+                tiers.Remove(userId);
+        }
+
         public override void OnPlayerSpawned(PlayerChangedRoleEventArgs ev)
         {
             if (ev?.Player is null || !ev.Player.IsAlive || ev.Player.IsSCP)
@@ -125,9 +131,9 @@ namespace RandomGamemode.Gamemodes
             player.ClearInventory();
             player.AddItem(weapon);
             player.AddItem(ItemType.Medkit);
-            player.SetAmmo(ItemType.Ammo556x45, 300);
-            player.SetAmmo(ItemType.Ammo762x39, 300);
-            player.SetAmmo(ItemType.Ammo9x19, 300);
+            player.SetAmmo(ItemType.Ammo556x45, Config.GunGameAmmo);
+            player.SetAmmo(ItemType.Ammo762x39, Config.GunGameAmmo);
+            player.SetAmmo(ItemType.Ammo9x19, Config.GunGameAmmo);
             BoostHealth(player, Config.GunGameHealth);
         }
     }

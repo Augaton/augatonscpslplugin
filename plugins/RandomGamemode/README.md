@@ -33,6 +33,13 @@ Modes de jeu speciaux tires au hasard au debut d'un round.
 | `juggernaut` | Juggernaut | Un joueur surpuissant contre tous les autres |
 | `blackout` | Panne generale | Obscurite permanente, lampes distribuees |
 | `gungame` | Gun Game | Chaque elimination ameliore votre arme |
+| `freeforall` | Chacun pour soi | Deathmatch avec reapparition, arme au hasard, premier a N eliminations |
+| `sniperduel` | Duel de snipers | Un fusil, un tir tue, dernier debout |
+| `capturetheflag` | Capture du drapeau | NTF contre Chaos, deux drapeaux, premier a N captures |
+| `reversehideandseek` | Cache-cache inverse | Un seul se cache, tous les autres le traquent |
+| `tntrun` | TNT Run | Les dalles sous vos pas disparaissent, dernier debout |
+| `russianroulette` | Roulette russe | Un revolver a six chambres, un joueur tire au sort tire toutes les N secondes |
+| `weepingangel` | Anges pleureurs | Dans le noir, les humains fuient des SCP-173 ; chaque mort devient un ange |
 | `hideandseek` | Cache-cache | Les Classe-D se cachent, puis un chasseur les traque jusqu'a la fin du temps |
 | `hotpotato` | Patate chaude | Chacun son arme, et une balle passe la bombe a la cible. Quand elle explose, son porteur meurt. |
 | `traitor` | Un traitre parmi nous | Un scientifique est un tueur secret. Tuer un innocent coute son inventaire au tireur. |

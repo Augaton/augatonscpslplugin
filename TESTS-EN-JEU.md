@@ -250,6 +250,36 @@ A tester en premier : un defaut ici priverait des joueurs de role.
 - [ ] Cache-cache : le round ne se termine pas pendant la cachette, le chasseur arrive ensuite, et les survivants gagnent a la fin du temps.
 - [ ] Cache-cache : si le chasseur se deconnecte pendant la cachette, le round se termine proprement.
 - [ ] Evacuation : l'ogive part apres le delai, sans pouvoir etre annulee, et le verrou saute au round suivant.
+
+**RandomGamemode : nouveaux modes** (`gamemode force <cle>`)
+- [ ] Chacun pour soi (`freeforall`) : chaque apparition donne une arme au hasard et des munitions, la mort fait reapparaitre apres `free_for_all_respawn_seconds`, sans corps ni arme au sol.
+- [ ] Chacun pour soi : le hint d'eliminations s'affiche au tueur, et le premier a `FreeForAllKillTarget` est annonce vainqueur, nomme au bilan, et le round se termine en moins de 3 s.
+- [ ] Chacun pour soi : a la limite de temps, le round se termine sans vainqueur ni erreur. Un joueur qui part n'empeche rien.
+- [ ] Anges pleureurs (`weepingangel`) : un SCP-173 pour 6 joueurs, les autres en Classe-D avec une lampe, lumieres coupees `WeepingAngelDarkSeconds` secondes puis rallumees.
+- [ ] Anges pleureurs : un humain tue revient en SCP-173 apres 2 s. Quand il n'en reste aucun, le round se termine avec l'annonce des anges.
+- [ ] Anges pleureurs : a la limite de temps, les humains survivants gagnent, et les lumieres reviennent apres `gamemode stop`.
+- [ ] Duel de snipers (`sniperduel`) : un tir de `SniperDuelWeapon` tue en un coup. Une autre arme ou un tir allie hors arme ne tue pas d'un coup. Le dernier debout gagne.
+- [ ] Capture du drapeau (`capturetheflag`) : deux equipes, deux cartes posees sur le sol a chaque base, impossibles a ramasser a la main.
+- [ ] Capture du drapeau : un joueur adverse a moins de 2,5 m du drapeau le prend, la carte disparait, et un porteur qui rentre a sa base avec son drapeau chez lui marque et remet le drapeau en place.
+- [ ] Capture du drapeau : le porteur qui meurt ou se deconnecte fait revenir le drapeau. A `CaptureTheFlagTarget` captures le camp gagnant est annonce, et les cartes disparaissent a la fin du mode.
+- [ ] Cache-cache inverse (`reversehideandseek`) : un seul joueur reste en vie en Classe-D reduit avec une lampe, les autres attendent en spectateur, puis arrivent apres `hide_and_seek_hide_seconds`.
+- [ ] Cache-cache inverse : la mort du cache termine le round avec l'annonce des chasseurs. S'il tient jusqu'a `hide_and_seek_hunt_seconds`, il gagne.
+- [ ] TNT Run (`tntrun`) : la grille apparait en hauteur sans salle autour, les joueurs y sont places, et chaque dalle foulee disparait apres `tnt_run_tile_seconds`.
+- [ ] TNT Run : tomber sous la grille tue. Le dernier debout gagne. A la fin du mode (y compris `gamemode stop`), toutes les dalles sont detruites. Un joueur Tutorial ou un dummy ne retient pas le round.
+- [ ] Roulette russe (`russianroulette`) : un joueur est designe toutes les `russian_roulette_seconds`, annonce du suspense, puis clic ou BANG. Apres un BANG, le barillet est recharge.
+- [ ] Roulette russe : le dernier debout gagne, et personne ne peut tuer un autre joueur (pas d'arme).
+- [ ] Les sept nouveaux modes sont tires au sort et proposes au vote, sont refuses sous leur nombre minimum de joueurs, et ne laissent aucun effet (echelle, lumieres, role force) apres `gamemode stop`.
+
+**RandomGamemode : corrections et reglages**
+- [ ] Zones condamnees : avertissement 10 s avant chaque fermeture, et une fois les trois zones fermees, le round se termine avec « les survivants de la surface ont tenu ».
+- [ ] Patate chaude avec un seul vrai joueur et un dummy ou un Tutorial : le round se termine au lieu de boucler. Une chute ne tue pas, et le porteur qui part ne bloque pas la bombe.
+- [ ] Juggernaut avec moins de deux joueurs : le mode s'annule, vagues et verrou humains reviennent. `gamemode stop` apres la mort du Juggernaut ne leve aucune erreur.
+- [ ] Un traitre qui tient jusqu'a la fin du temps est nomme vainqueur au bilan.
+- [ ] Gun Game et Roi de la salle : un joueur qui part puis revient repart de zero (palier, camp), sans erreur.
+- [ ] Course aux generateurs : un message « Generateurs x/y » toutes les 20 s, avec le temps restant.
+- [ ] Cache-cache : le nombre de survivants est annonce a la fin.
+- [ ] Panne generale : un renfort qui arrive pendant le mode recoit une lampe et une lanterne.
+- [ ] Valeurs hors bornes dans `config.yml` (`dodgeball_balls: 0`, `tnt_run_grid_size: 1`, `russian_roulette_seconds: 0`) : un avertissement, puis la valeur est ramenee a la borne. `BlueScreenLevel: 9` est ramene a 5 sans avertissement.
 - [ ] Patate chaude : une balle passe la bombe et ne blesse pas, le porteur meurt a la fin du compte a rebours, et le dernier survivant gagne.
 - [ ] Un traitre parmi nous : seul le traitre recoit le message prive, tuer un innocent vide l'inventaire du tireur, et la fin du traitre termine le round.
 - [ ] Roi de la salle : la salle s'eclaire en jaune, le score monte seulement pour le camp majoritaire, et les morts reviennent.
